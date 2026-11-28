@@ -2,6 +2,8 @@
 using E_Commerce.db.Context;
 using E_Commerce.db.Entities;
 using E_Commerce.db.Repos;
+using E_Commerce.lib.Exceptions;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,6 +30,12 @@ namespace E_Commerce.db.Services
             services.AddScoped<IGeneralRepo<Product>, GeneralRepo<Product>>();
             services.AddScoped<IGeneralRepo<Category>, GeneralRepo<Category>>();
             return services;
+        }
+
+        public static IApplicationBuilder AddMiddlewareDb(this IApplicationBuilder applicationBuilder)
+        {
+            applicationBuilder.UseMiddleware<ExceptionHandlingMiddleware>();
+            return applicationBuilder;
         }
     }
 }

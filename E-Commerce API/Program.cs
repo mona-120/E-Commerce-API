@@ -31,6 +31,7 @@ namespace E_Commerce_API
                 app.UseSwaggerUI();
             }
 
+            app.AddMiddlewareDb();
             app.UseHttpsRedirection();
 
             app.UseAuthorization();

@@ -13,19 +13,21 @@ namespace E_Commerce_API.Controllers
         public async Task<IActionResult> GetAll()
         {
             var result = await productService.GetAllAsync();
-            return result.Any() ? Ok(result) : NotFound();
+            return Ok(result);
         }
 
         [HttpGet("product/{id}")]
         public async Task<IActionResult> GetProduct(Guid id)
         {
             var result = await productService.GetByIdAsync(id);
-            return result != null && result.Id != Guid.Empty? Ok(result) : NotFound(id);
+            return Ok(result);
         }
 
         [HttpPost("add")]
         public async Task<IActionResult> AddProduct(ProductDto product)
         {
+            if(!ModelState.IsValid) 
+                return BadRequest(ModelState);
             var result = await productService.AddAsync(product);
             return result.Success ? Ok(result) : BadRequest(result);
         }
@@ -33,6 +35,8 @@ namespace E_Commerce_API.Controllers
         [HttpPut("update")]
         public async Task<IActionResult> UpdateProduct(UpdateProductDto product)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
             var result = await productService.UpdateAsync(product);
             return result.Success ? Ok(result) : BadRequest(result);
         }
@@ -41,7 +45,7 @@ namespace E_Commerce_API.Controllers
         public async Task<IActionResult> DeleteProduct(Guid id)
         {
             var result = await productService.DeleteAsync(id);
-            return result.Success ? Ok(result) : NotFound(result);
+            return result.Success ? Ok(result) : BadRequest(result);
         }
     }
 }
